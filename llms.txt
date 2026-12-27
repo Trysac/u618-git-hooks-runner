@@ -1,7 +1,6 @@
 # git-hooks-runner
 
-> Runs Git hooks from one TOML file, in parallel, only over staged files, and prints a clear report with the time of each command Rust crate `trysac-git-hooks-runner`, library `git_hooks_runner`, MIT licensed,
-> Rust >= 1.88 (edition 2024), standard library only.
+> Runs Git hooks from one TOML file, in parallel, only over staged files, and prints a clear report with the time of each command. Rust crate `trysac-git-hooks-runner`, library `git_hooks_runner`, MIT licensed; depends on `toml` and `globset`, with `proptest` and `tempfile` as dev-dependencies.
 
 ## Docs
 
