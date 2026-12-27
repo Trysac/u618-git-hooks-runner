@@ -31,7 +31,7 @@ where
     if args.is_empty() || args[0] == "--help" || args[0] == "-h" {
         let _ = writeln!(
             stdout,
-            "Usage: git-hooks-runner <run|install|uninstall> <hook> [--config <file>]"
+            "Usage: trysac-git-hooks-runner <run|install|uninstall> <hook> [--config <file>]"
         );
         return 0;
     }

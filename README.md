@@ -12,7 +12,7 @@ The package is not published to a registry. Install from the repository:
 cargo install --git https://github.com/Trysac/u618-git-hooks-runner
 ```
 
-The hook scripts written by `install` call `git-hooks-runner`. The integration tests start the built test binary target `trysac-git-hooks-runner` through `CARGO_BIN_EXE_trysac-git-hooks-runner`.
+The hook scripts written by `install` call `trysac-git-hooks-runner`, the binary that `cargo install` puts on `PATH`. The integration tests start the built test binary target `trysac-git-hooks-runner` through `CARGO_BIN_EXE_trysac-git-hooks-runner`.
 
 ## Configuration
 
@@ -43,22 +43,22 @@ Root keys: `hooks` (required), `jobs` (default `1`), `fail_fast` (default `false
 Install the `pre-commit` hook:
 
 ```
-git-hooks-runner install pre-commit
+trysac-git-hooks-runner install pre-commit
 ```
 
-This writes the hook into the directory from `git rev-parse --git-path hooks`, or into `--hooks-dir <dir>`. The file contains `# git-hooks-runner` and `exec git-hooks-runner run pre-commit "$@"`. An existing hook file without the marker is left untouched and `install` returns `InstallError::ForeignHook`.
+This writes the hook into the directory from `git rev-parse --git-path hooks`, or into `--hooks-dir <dir>`. The file contains `# git-hooks-runner` and `exec trysac-git-hooks-runner run pre-commit "$@"`. An existing hook file without the marker is left untouched and `install` returns `InstallError::ForeignHook`.
 
 Run the hook manually:
 
 ```
-git-hooks-runner run pre-commit
-git-hooks-runner run pre-commit --config path/to/file.toml
+trysac-git-hooks-runner run pre-commit
+trysac-git-hooks-runner run pre-commit --config path/to/file.toml
 ```
 
 Remove a hook installed by this tool:
 
 ```
-git-hooks-runner uninstall pre-commit
+trysac-git-hooks-runner uninstall pre-commit
 ```
 
 `uninstall` removes only files containing the `# git-hooks-runner` marker. If the file does not exist or lacks the marker, it is left untouched.

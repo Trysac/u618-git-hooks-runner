@@ -18,7 +18,7 @@ fn install_and_uninstall_keeps_foreign_hook() {
     install("pre-commit", Some(dir.path())).unwrap();
     let content = std::fs::read_to_string(&hook_path).unwrap();
     assert!(content.contains("# git-hooks-runner"));
-    assert!(content.contains("exec git-hooks-runner run pre-commit"));
+    assert!(content.contains("exec trysac-git-hooks-runner run pre-commit"));
 
     // uninstall removes only our hook
     uninstall("pre-commit", Some(dir.path())).unwrap();

@@ -40,7 +40,7 @@ impl std::error::Error for InstallError {}
 
 const MARKER: &str = "# git-hooks-runner";
 
-/// Installs a hook script that runs `git-hooks-runner run <hook>`.
+/// Installs a hook script that runs `trysac-git-hooks-runner run <hook>`.
 ///
 /// If `hooks_dir` is `None`, the hooks directory of the current repository is
 /// discovered with `git rev-parse --git-path hooks`.
@@ -63,7 +63,8 @@ pub fn install(hook_name: &str, hooks_dir: Option<&Path>) -> Result<(), InstallE
             return Err(InstallError::ForeignHook(hook_path));
         }
     }
-    let script = format!("#!/bin/sh\n{MARKER}\nexec git-hooks-runner run {hook_name} \"$@\"\n");
+    let script =
+        format!("#!/bin/sh\n{MARKER}\nexec trysac-git-hooks-runner run {hook_name} \"$@\"\n");
     fs::write(&hook_path, script)?;
     #[cfg(unix)]
     {
