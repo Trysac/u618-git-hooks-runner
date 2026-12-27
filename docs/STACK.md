@@ -4,21 +4,18 @@
 
 | Tool | Why |
 |---|---|
-| Rust stable, edition 2024 | `rust-version` 1.88; one toolchain covers build, test, docs and format. |
-| Cargo + Cargo.lock | Built-in dependency management with crates.io checksums; gates build with `--locked`. |
-| rustfmt + clippy | The canonical formatter and linter (`all` and `pedantic`, `-D warnings`). |
-| cargo test + proptest | Integration, doc and property-based tests. |
-| cargo-llvm-cov | Line coverage from rustc's own instrumentation; runs on Linux, Windows and in containers. |
-| cargo-audit | RustSec advisories for every crate in `Cargo.lock`. |
-| Semgrep CE + OSV-Scanner | The factory's own rules; OSV advisories over `Cargo.lock`. |
-| gitleaks | Secret scanning locally and in CI. |
-| GitHub Actions + Dependabot | Thin CI wrapper over the local gates; weekly dependency updates. |
+| Rust (edition 2024) | Library and binary. |
+| Cargo | Build, test and dependency management. |
+| `toml` | Parses `.git-hooks-runner.toml` into `toml::Value`. |
+| `globset` | Compiles and matches command `glob` patterns. |
+| `proptest` (dev) | Property tests in `tests/proptest.rs`. |
+| `tempfile` (dev) | Temporary directories in tests. |
+| `git` | Lists staged files with `git diff --cached` and resolves the hooks directory with `git rev-parse --git-path hooks`; integration tests create real repositories with `git init`. |
 
 ## Discarded
 
 | Tool | Why not |
 |---|---|
-| cargo-tarpaulin | Its default engine needs ptrace (a seccomp change in Docker); llvm-cov does not. |
-| cargo-deny | cargo-audit covers advisories; licenses and bans can be added via ADR. |
-| cargo-fuzz | Needs nightly Rust; add a `fuzz/` target via ADR when a parser warrants it. |
-| Makefile / shell scripts for gates | Not portable to Windows; the gates are a Rust program in `scripts/check`. |
+| A shell for `run` | The command line is tokenized in Rust and `{staged_files}` is passed as separate arguments; this avoids shell metacharacter issues. |
+| TOML derive structs | The parser reads `toml::Value` manually to report table and key line numbers. |
+| Downloading tools or stashing unstaged changes | These are outside the scope of this utility. |

@@ -20,9 +20,12 @@ path = "src/lib.rs"
 conformance = []
 
 [dependencies]
+globset = ">=0.4,<0.5"
+toml = ">=0.9,<2"
 
 [dev-dependencies]
-proptest = { version = "1", default-features = false, features = ["std"] }
+proptest = { version = ">=1,<2", default-features = false, features = ["std"] }
+tempfile = ">=3,<4"
 
 [lints.rust]
 unsafe_code = "forbid"

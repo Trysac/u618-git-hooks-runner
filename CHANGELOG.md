@@ -9,4 +9,5 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Added `git-hooks-runner` library and CLI with TOML configuration, parallel and sequential command execution, file chunking, timeouts, fail-fast, hook installation/removal and line-numbered config errors.
 - Initial project structure from the factory utility template.

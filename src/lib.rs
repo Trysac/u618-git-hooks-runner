@@ -1,36 +1,18 @@
-// The README is the crate documentation, so its usage example runs as a doc test.
-#![doc = include_str!("../README.md")]
+//! Runs Git hooks from one TOML file, in parallel, only over staged files.
+//!
+//! The crate provides [`Config`] parsing, [`Runner`] execution, hook
+//! installation and removal, and a command-line interface.
 #![warn(missing_docs)]
 
-use std::fmt;
+/// Command-line interface for running hooks and managing hook files.
+pub mod cli;
+/// Parsing of the TOML hook configuration.
+pub mod config;
+/// Installation and removal of hook scripts.
+pub mod install;
+/// Execution of hook commands over staged files.
+pub mod runner;
 
-/// Why an input was rejected.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-#[non_exhaustive]
-pub enum Error {
-    /// The input is empty or holds only whitespace.
-    Blank,
-}
-
-impl fmt::Display for Error {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Self::Blank => f.write_str("input is blank"),
-        }
-    }
-}
-
-impl std::error::Error for Error {}
-
-/// Trims surrounding whitespace and lower-cases the text.
-///
-/// # Errors
-///
-/// Returns [`Error::Blank`] when nothing is left after trimming, instead of an empty string.
-pub fn normalize(input: &str) -> Result<String, Error> {
-    let trimmed = input.trim();
-    if trimmed.is_empty() {
-        return Err(Error::Blank);
-    }
-    Ok(trimmed.to_lowercase())
-}
+pub use config::{Config, ConfigError};
+pub use install::{InstallError, install, uninstall};
+pub use runner::{CommandReport, CommandStatus, Report, Runner};
